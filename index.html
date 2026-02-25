@@ -26,7 +26,6 @@
         }
 
         html {
-            /* Додаємо плавний скрол для всієї сторінки */
             scroll-behavior: smooth;
         }
 
@@ -67,7 +66,7 @@
         nav a {
             color: var(--text-light);
             text-decoration: none;
-            margin: 0 20px;
+            margin: 0 15px;
             font-size: 15px;
             transition: color 0.3s ease;
         }
@@ -124,6 +123,7 @@
             box-shadow: 0 8px 15px rgba(194, 168, 120, 0.2);
         }
 
+        /* --- СЕКЦІЯ HERO З ОНОВЛЕНИМ ФОТО --- */
         .hero {
             display: flex;
             align-items: center;
@@ -153,9 +153,38 @@
         .hero-image {
             flex: 1;
             height: 500px;
-            background: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=80') center/cover;
+            position: relative;
+            overflow: hidden;
             border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background-color: #1a1a1a;
+        }
+
+        /* Ефект розмитого фону (підкладка) */
+        .hero-image::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('images/hero.jpg') center/cover no-repeat;
+            filter: blur(15px) brightness(0.5);
+            z-index: 0;
+            transform: scale(1.1); /* Прибирає білі краї розмиття */
+        }
+
+        /* Основне чітке фото зверху */
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('images/hero.jpg') center/70% no-repeat;
+            z-index: 1;
+        }
+
+        .hero-image:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.6);
         }
 
         .solutions {
@@ -204,6 +233,7 @@
             padding: 100px 8%;
             display: flex;
             gap: 60px;
+            align-items: flex-start;
         }
 
         .details-section {
@@ -212,16 +242,30 @@
 
         .details-section h2 {
             font-size: 2.5rem;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             color: var(--accent-gold);
+            text-align: left;
+        }
+
+        .about-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
         }
 
         .about-image {
-            width: 100%;
-            height: 250px;
-            background: url('https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=800&q=80') center/cover;
-            border-radius: 8px;
-            margin-bottom: 25px;
+            width: 180px; 
+            height: 180px;
+            background: url('images/profile.jpeg') center/cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .about-text {
+            flex: 1;
+            text-align: left;
         }
 
         .service-item {
@@ -237,6 +281,68 @@
             font-weight: 500;
         }
 
+        .faq {
+            background-color: var(--primary-dark);
+            padding: 80px 8% 100px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--accent-gold);
+        }
+
+        .faq details {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq summary {
+            padding: 25px 30px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            transition: background-color 0.3s ease;
+        }
+
+        .faq summary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq summary::after {
+            content: '+';
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            font-weight: 300;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .faq details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 30px 30px;
+            color: #D1D1D1;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
         footer {
             background-color: #1E2319;
             padding: 60px 8% 40px;
@@ -248,11 +354,6 @@
             color: var(--accent-gold);
             margin-bottom: 20px;
             font-size: 1.5rem;
-        }
-
-        footer p {
-            color: #A0A0A0;
-            margin-bottom: 30px;
         }
 
         .footer-socials {
@@ -291,63 +392,26 @@
             margin-top: 20px;
         }
 
-        /* --- АДАПТАЦІЯ ДЛЯ ПЛАНШЕТІВ ТА СМАРТФОНІВ --- */
+        /* --- АДАПТИВНІСТЬ --- */
         @media (max-width: 992px) {
-            header {
-                padding: 15px 5%;
-            }
-            nav { 
-                display: none; 
-            }
-            .header-actions { 
-                gap: 15px;
-            }
+            header { padding: 15px 5%; }
+            nav { display: none; }
             
-            .hero { 
-                flex-direction: column; 
-                padding: 40px 5%;
-                gap: 30px;
-                text-align: center;
-                min-height: auto;
-            }
-            .hero-content h1 { 
-                font-size: 2.2rem; 
-                margin-bottom: 15px;
-            }
-            .hero-content p {
-                margin: 0 auto 30px auto;
-            }
-            .hero-content .btn {
-                display: block;
-                width: 100%;
-                padding: 15px;
-            }
-            .hero-image { 
-                width: 100%;
-                height: 300px; 
-            }
+            .hero { flex-direction: column; padding: 40px 5%; gap: 30px; text-align: center; min-height: auto; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-content p { margin: 0 auto 30px auto; }
+            .hero-image { width: 100%; height: 350px; }
 
-            .solutions { padding: 60px 5%; }
-            .solutions h2 { font-size: 2rem; margin-bottom: 40px; }
-            .cards-grid { grid-template-columns: 1fr; gap: 20px; }
-            .card { padding: 30px 20px; }
+            .solutions h2 { font-size: 2rem; }
+            .cards-grid { grid-template-columns: 1fr; }
 
-            .details { flex-direction: column; padding: 60px 5%; gap: 40px; }
-            .details-section h2 { font-size: 2rem; margin-bottom: 25px; }
-            .about-image { height: 200px; }
+            .details { flex-direction: column; padding: 60px 5%; gap: 50px; }
+            .details-section h2 { font-size: 2rem; text-align: left; }
 
-            footer { padding: 50px 5% 30px; }
-            .footer-socials { flex-direction: column; align-items: center; gap: 15px; }
-            .footer-socials a { width: 100%; justify-content: center; padding: 12px; }
-        }
+            .about-wrapper { flex-direction: column; align-items: flex-start; text-align: left; }
+            .about-image { width: 150px; height: 150px; margin: 0; }
 
-        /* Додаткова адаптація для дуже вузьких екранів (старі смартфони) */
-        @media (max-width: 480px) {
-            .logo { font-size: 18px; }
-            .header-actions { gap: 10px; }
-            .btn { padding: 10px 14px; font-size: 13px; }
-            .social-links { gap: 10px; }
-            .social-links svg { width: 20px; height: 20px; }
+            .service-item { flex-direction: column; align-items: flex-start; padding: 20px 0; }
         }
     </style>
 </head>
@@ -359,13 +423,14 @@
             <a href="#about">Про мене</a>
             <a href="#solutions">Рішення</a>
             <a href="#services">Послуги</a>
+            <a href="#faq">Питання</a>
         </nav>
         <div class="header-actions">
             <div class="social-links">
-                <a href="https://instagram.com/canine.psy" target="_blank" title="Instagram">
+                <a href="https://instagram.com/canine.psy" target="_blank">
                     <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
                 </a>
-                <a href="https://t.me/canine_psy" target="_blank" title="Telegram">
+                <a href="https://t.me/canine_psy" target="_blank">
                     <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 </a>
             </div>
@@ -406,9 +471,13 @@
     <section id="services" class="details">
         <div class="details-section" id="about">
             <h2>Про мене</h2>
-            <div class="about-image"></div>
-            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #D1D1D1;">Я не використовую методи залякування, ривки чи жорстку амуніцію. Моя робота базується на науковому підході та розумінні потреб тварини.</p>
-            <p style="margin-bottom: 20px; color: #D1D1D1;">✓ Працюю з першопричиною проблеми<br>✓ Постійно підвищую кваліфікацію<br>✓ Сучасний гуманний підхід</p>
+            <div class="about-wrapper">
+                <div class="about-image"></div>
+                <div class="about-text">
+                    <p style="margin-bottom: 20px; font-size: 1.1rem; color: #D1D1D1;">Я не використовую методи залякування, ривки чи жорстку амуніцію. Моя робота базується на науковому підході та розумінні потреб тварини.</p>
+                    <p style="color: #D1D1D1;">✓ Працюю з першопричиною проблеми<br>✓ Постійно підвищую кваліфікацію<br>✓ Сучасний гуманний підхід</p>
+                </div>
+            </div>
         </div>
         
         <div class="details-section">
@@ -428,24 +497,47 @@
         </div>
     </section>
 
+<section id="faq" class="faq">
+        <div class="faq-container">
+            <h2>Популярні запитання</h2>
+
+            <details>
+                <summary>Скільки занять потрібно для результату?</summary>
+                <div class="faq-answer">
+                    Усе залежить від індивідуальних особливостей собаки та глибини проблеми. Проте перші позитивні зміни клієнти часто помічають вже після першої детальної консультації та впровадження нових правил взаємодії.
+                </div>
+            </details>
+
+            <details>
+                <summary>Ви працюєте тільки з цуценятами чи з дорослими собаками теж?</summary>
+                <div class="faq-answer">
+                    Я працюю як із зовсім маленькими цуценятами (допомагаю з правильною соціалізацією та адаптацією), так і з дорослими собаками будь-якого віку. Навчатися ніколи не пізно!
+                </div>
+            </details>
+
+            <details>
+                <summary>Чи використовуєте ви суворі нашийники під час навчання?</summary>
+                <div class="faq-answer">
+                    Ні, я категорично проти використання суворої амуніції (строгачі, електронашийники, зашморги). Моя робота побудована виключно на гуманних методах, позитивному підкріпленні та виявленні першопричини небажаної поведінки.
+                </div>
+            </details>
+
+            <details>
+                <summary>Як проходить онлайн-консультація? Чи це ефективно?</summary>
+                <div class="faq-answer">
+                    Онлайн-формат дуже ефективний. Ви заздалегідь надсилаєте відео з поведінкою собаки. Під час зідзвону ми розбираємо ці відео, я пояснюю мову тіла тварини, і ми разом складаємо покроковий план дій, який ви зможете самостійно впроваджувати у комфортних для собаки умовах.
+                </div>
+            </details>
+        </div>
+    </section>
+
     <footer id="contacts">
         <h3>Готові до змін?</h3>
-        <p>Давайте почнемо будувати довірливі стосунки з вашим собакою вже сьогодні.</p>
-        
         <div class="footer-socials">
-            <a href="https://instagram.com/canine.psy" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                Instagram
-            </a>
-            <a href="https://t.me/canine_psy" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                Telegram
-            </a>
+            <a href="https://instagram.com/canine.psy" target="_blank">Instagram</a>
+            <a href="https://t.me/canine_psy" target="_blank">Telegram</a>
         </div>
-        
-        <div class="copyright">
-            &copy; 2026 Canine.Psy. Усі права захищено.
-        </div>
+        <div class="copyright">&copy; 2026 Canine.Psy. Усі права захищено.</div>
     </footer>
 
 </body>
