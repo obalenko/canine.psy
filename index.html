@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canine.Psy | Спеціалістка з поведінки собак</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #2C3325;
+            --accent-gold: #C2A878;
+            --accent-hover: #D4BD91;
+            --bg-light: #F7F5F0;
+            --text-light: #EFEFEF;
+            --text-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Додаємо плавний скрол для всієї сторінки */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(44, 51, 37, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .btn {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(194, 168, 120, 0.2);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            gap: 50px;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #D1D1D1;
+            max-width: 90%;
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=80') center/cover;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .solutions {
+            background-color: var(--bg-light);
+            padding: 100px 8%;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .solutions h2 {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary-dark);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            padding: 50px 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            padding: 100px 8%;
+            display: flex;
+            gap: 60px;
+        }
+
+        .details-section {
+            flex: 1;
+        }
+
+        .details-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--accent-gold);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 250px;
+            background: url('https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=800&q=80') center/cover;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .service-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-item h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: #1E2319;
+            padding: 60px 8% 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer h3 {
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        footer p {
+            color: #A0A0A0;
+            margin-bottom: 30px;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .footer-socials svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* --- АДАПТАЦІЯ ДЛЯ ПЛАНШЕТІВ ТА СМАРТФОНІВ --- */
+        @media (max-width: 992px) {
+            header {
+                padding: 15px 5%;
+            }
+            nav { 
+                display: none; 
+            }
+            .header-actions { 
+                gap: 15px;
+            }
+            
+            .hero { 
+                flex-direction: column; 
+                padding: 40px 5%;
+                gap: 30px;
+                text-align: center;
+                min-height: auto;
+            }
+            .hero-content h1 { 
+                font-size: 2.2rem; 
+                margin-bottom: 15px;
+            }
+            .hero-content p {
+                margin: 0 auto 30px auto;
+            }
+            .hero-content .btn {
+                display: block;
+                width: 100%;
+                padding: 15px;
+            }
+            .hero-image { 
+                width: 100%;
+                height: 300px; 
+            }
+
+            .solutions { padding: 60px 5%; }
+            .solutions h2 { font-size: 2rem; margin-bottom: 40px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 20px; }
+            .card { padding: 30px 20px; }
+
+            .details { flex-direction: column; padding: 60px 5%; gap: 40px; }
+            .details-section h2 { font-size: 2rem; margin-bottom: 25px; }
+            .about-image { height: 200px; }
+
+            footer { padding: 50px 5% 30px; }
+            .footer-socials { flex-direction: column; align-items: center; gap: 15px; }
+            .footer-socials a { width: 100%; justify-content: center; padding: 12px; }
+        }
+
+        /* Додаткова адаптація для дуже вузьких екранів (старі смартфони) */
+        @media (max-width: 480px) {
+            .logo { font-size: 18px; }
+            .header-actions { gap: 10px; }
+            .btn { padding: 10px 14px; font-size: 13px; }
+            .social-links { gap: 10px; }
+            .social-links svg { width: 20px; height: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Canine.Psy</a>
+        <nav>
+            <a href="#about">Про мене</a>
+            <a href="#solutions">Рішення</a>
+            <a href="#services">Послуги</a>
+        </nav>
+        <div class="header-actions">
+            <div class="social-links">
+                <a href="https://instagram.com/canine.psy" target="_blank" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://t.me/canine_psy" target="_blank" title="Telegram">
+                    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                </a>
+            </div>
+            <a href="#contacts" class="btn">Записатися</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Розуміння замість примусу.</h1>
+            <p>Сучасна зоопсихологія та гуманний підхід. Допомагаю налагодити контакт із вашим улюбленцем, щоб прогулянки та життя вдома приносили радість обом.</p>
+            <a href="#contacts" class="btn">Обговорити мою ситуацію</a>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <section id="solutions" class="solutions">
+        <h2>Знайомі ситуації?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🦮</div>
+                <h3>Проблеми на прогулянці</h3>
+                <p>Натягнутий повідець, гавкіт на перехожих та інших собак.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h3>Сепараційна тривога</h3>
+                <p>Собака виє, псує речі або не знаходить собі місця на самоті.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Страхи та агресія</h3>
+                <p>Реактивність на тригери, страх гучних звуків, невпевненість.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="details">
+        <div class="details-section" id="about">
+            <h2>Про мене</h2>
+            <div class="about-image"></div>
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #D1D1D1;">Я не використовую методи залякування, ривки чи жорстку амуніцію. Моя робота базується на науковому підході та розумінні потреб тварини.</p>
+            <p style="margin-bottom: 20px; color: #D1D1D1;">✓ Працюю з першопричиною проблеми<br>✓ Постійно підвищую кваліфікацію<br>✓ Сучасний гуманний підхід</p>
+        </div>
+        
+        <div class="details-section">
+            <h2>Формати роботи</h2>
+            <div class="service-item">
+                <h4>Онлайн-консультація</h4>
+                <span style="color: var(--accent-gold);">від 1500 грн</span>
+            </div>
+            <div class="service-item">
+                <h4>Офлайн-зустріч</h4>
+                <span style="color: var(--accent-gold);">від 2000 грн</span>
+            </div>
+            <div class="service-item">
+                <h4>Пакетний супровід</h4>
+                <span style="color: var(--accent-gold);">Індивідуально</span>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <h3>Готові до змін?</h3>
+        <p>Давайте почнемо будувати довірливі стосунки з вашим собакою вже сьогодні.</p>
+        
+        <div class="footer-socials">
+            <a href="https://instagram.com/canine.psy" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                Instagram
+            </a>
+            <a href="https://t.me/canine_psy" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Telegram
+            </a>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2026 Canine.Psy. Усі права захищено.
+        </div>
+    </footer>
+
+</body>
+</html>
