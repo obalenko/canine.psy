@@ -2,12 +2,32 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canine.Psy | Спеціалістка з поведінки собак</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
+    <title>Зоопсихолог та Кінолог Львів | Онлайн консультації | Canine.Psy</title>
+    <meta name="description" content="Гуманний кінолог та спеціаліст з поведінки собак (зоопсихолог) у Львові. Індивідуальні офлайн тренування та онлайн-консультації. Вирішення проблем: агресія, страхи, натягнутий повідець.">
+    <meta name="keywords" content="кінолог львів, зоопсихолог львів, спеціаліст з поведінки собак, кінолог онлайн, дресирування собак львів">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Canine.Psy - Спеціалістка з поведінки собак",
+      "description": "Сучасна зоопсихологія та гуманна кінологія. Вирішення проблем поведінки собак без примусу.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Львів",
+        "addressRegion": "Львівська область",
+        "addressCountry": "UA"
+      },
+      "areaServed": ["Львів", "Україна"],
+      "priceRange": "$$",
+      "url": "https://canine-psy.com/"
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -27,6 +47,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
@@ -34,6 +55,7 @@
             background-color: var(--primary-dark);
             color: var(--text-light);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         h1, h2, h3, .logo {
@@ -51,7 +73,7 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
 
@@ -105,7 +127,6 @@
             fill: currentColor;
         }
 
-        /* Базовий стиль для кнопок */
         .btn {
             background-color: var(--accent-gold);
             color: var(--primary-dark);
@@ -126,7 +147,6 @@
             box-shadow: 0 8px 15px rgba(194, 168, 120, 0.2);
         }
 
-        /* Збільшена кнопка */
         .btn-large {
             padding: 18px 36px;
             font-size: 1.1rem;
@@ -144,6 +164,19 @@
 
         .hero-content {
             flex: 1;
+            z-index: 5;
+        }
+
+        /* SEO Підзаголовок (Золотий тег) */
+        .seo-tag {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 600;
         }
 
         .hero-content h1 {
@@ -304,6 +337,19 @@
         .service-item h4 {
             font-size: 1.2rem;
             font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .local-tag {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: #D1D1D1;
+            font-family: 'Inter', sans-serif;
+            font-weight: normal;
         }
 
         /* --- FAQ --- */
@@ -402,7 +448,7 @@
             display: flex;
             justify-content: center;
             gap: 20px;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .footer-socials a {
@@ -429,10 +475,19 @@
             fill: currentColor;
         }
 
+        .footer-location {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
         .copyright {
-            color: #666666;
-            font-size: 0.9rem;
-            margin-top: 20px;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+            max-width: 300px;
+            margin: 0 auto;
         }
 
         /* --- АДАПТИВНІСТЬ ДЛЯ ПЛАНШЕТІВ ТА МОБІЛЬНИХ --- */
@@ -471,14 +526,11 @@
             .social-links { gap: 8px; }
             .social-links svg { width: 18px; height: 18px; }
 
-            /* На мобільному базову кнопку трохи зменшуємо */
             .btn { padding: 8px 14px; font-size: 13px; }
-
-            /* А велику кнопку залишаємо помітною, але адаптуємо до екрану */
             .btn-large { padding: 15px 24px; font-size: 1rem; width: 90%; }
 
             header { padding: 15px 4%; }
-
+            .seo-tag { font-size: 0.8rem; }
             .solutions-cta h3 { font-size: 1.3rem; }
         }
     </style>
@@ -508,7 +560,10 @@
 
     <section class="hero">
         <div class="hero-content">
-            <h1>Розуміння замість примусу.</h1>
+            <h1>
+                <span class="seo-tag">Зоопсихолог та кінолог • Львів та Онлайн</span>
+                Розуміння замість примусу.
+            </h1>
             <p>Сучасна зоопсихологія та гуманний підхід. Допомагаю налагодити контакт із вашим улюбленцем, щоб прогулянки та життя вдома приносили радість обом.</p>
             <a href="#contacts" class="btn">Обговорити мою ситуацію</a>
         </div>
@@ -516,7 +571,7 @@
     </section>
 
     <section id="solutions" class="solutions">
-        <h2>Працюю з такими запитами:</h2>
+        <h2>Працюю з такими запитами: </h2>
         <div class="cards-grid">
             <div class="card">
                 <div class="card-icon">🦮</div>
@@ -547,7 +602,7 @@
             <div class="about-wrapper">
                 <div class="about-image"></div>
                 <div class="about-text">
-                    <p style="margin-bottom: 20px; font-size: 1.1rem; color: #D1D1D1;">Я не використовую методи залякування, ривки чи жорстку амуніцію. Моя робота базується на науковому підході та розумінні потреб тварини.</p>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem; color: #D1D1D1;">Я — спеціалістка з поведінки собак. Не використовую методи залякування, ривки чи жорстку амуніцію. Моя робота базується на науковому підході.</p>
                     <p style="color: #D1D1D1;">✓ Працюю з першопричиною проблеми<br>✓ Постійно підвищую кваліфікацію<br>✓ Сучасний гуманний підхід</p>
                 </div>
             </div>
@@ -560,7 +615,7 @@
                 <span style="color: var(--accent-gold);">від 1500 грн</span>
             </div>
             <div class="service-item">
-                <h4>Офлайн-зустріч</h4>
+                <h4>Офлайн-зустріч <span class="local-tag">Львів</span></h4>
                 <span style="color: var(--accent-gold);">від 2000 грн</span>
             </div>
             <div class="service-item">
@@ -575,9 +630,9 @@
             <h2>Популярні запитання</h2>
 
             <details>
-                <summary>Скільки занять потрібно для результату?</summary>
+                <summary>Ви працюєте тільки у Львові? Чи можна онлайн?</summary>
                 <div class="faq-answer">
-                    Усе залежить від індивідуальних особливостей собаки та глибини проблеми. Проте перші позитивні зміни клієнти часто помічають вже після першої детальної консультації та впровадження нових правил взаємодії.
+                    Я проводжу офлайн-консультації та тренування у Львові. Також я успішно працюю як кінолог онлайн з клієнтами по всій Україні та за кордоном. Онлайн-формат дуже ефективний для вирішення більшості поведінкових проблем.
                 </div>
             </details>
 
@@ -589,16 +644,16 @@
             </details>
 
             <details>
-                <summary>Чи використовуєте ви суворі нашийники під час навчання?</summary>
+                <summary>Скільки занять потрібно для результату?</summary>
                 <div class="faq-answer">
-                    Ні, я категорично проти використання суворої амуніції (строгачі, електронашийники, зашморги). Моя робота побудована виключно на гуманних методах, позитивному підкріпленні та виявленні першопричини небажаної поведінки.
+                    Усе залежить від індивідуальних особливостей собаки та глибини проблеми. Проте перші позитивні зміни клієнти часто помічають вже після першої детальної консультації та впровадження нових правил взаємодії.
                 </div>
             </details>
 
             <details>
-                <summary>Як проходить онлайн-консультація? Чи це ефективно?</summary>
+                <summary>Чи використовуєте ви суворі нашийники під час навчання?</summary>
                 <div class="faq-answer">
-                    Онлайн-формат дуже ефективний. Ви заздалегідь надсилаєте відео з поведінкою собаки. Під час зідзвону ми розбираємо ці відео, я пояснюю мову тіла тварини, і ми разом складаємо покроковий план дій, який ви зможете самостійно впроваджувати у комфортних для собаки умовах.
+                    Ні, я категорично проти використання суворої амуніції (строгачі, електронашийники, зашморги). Моя робота побудована виключно на гуманних методах, позитивному підкріпленні та виявленні першопричини небажаної поведінки.
                 </div>
             </details>
         </div>
@@ -614,6 +669,7 @@
                 <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
             </a>
         </div>
+        <div class="footer-location">📍 Офлайн у Львові | Онлайн по всьому світу</div>
         <div class="copyright">&copy; 2026 Canine.Psy. Усі права захищено.</div>
     </footer>
 
