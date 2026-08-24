@@ -415,87 +415,6 @@
             line-height: 1.6;
         }
 
-        /* --- ПУБЛІЧНА ОФЕРТА --- */
-        .offer {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            padding: 100px 8%;
-        }
-
-        .offer-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .offer h2 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            text-align: center;
-            color: var(--primary-dark);
-        }
-
-        .offer-intro {
-            text-align: center;
-            color: #555;
-            margin-bottom: 20px;
-        }
-
-        .offer-download {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .offer-block {
-            margin-bottom: 40px;
-        }
-
-        .offer-block h3 {
-            font-size: 1.4rem;
-            color: var(--primary-dark);
-            border-left: 4px solid var(--accent-gold);
-            padding-left: 15px;
-            margin-bottom: 20px;
-        }
-
-        .offer-block p {
-            margin-bottom: 15px;
-        }
-
-        .offer-block ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .offer-block li {
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-
-        .offer-price-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .offer-price {
-            color: var(--primary-dark);
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .offer-note {
-            background: rgba(194, 168, 120, 0.15);
-            border-left: 4px solid var(--accent-gold);
-            padding: 20px 25px;
-            border-radius: 6px;
-        }
-
-        .offer-note li {
-            border-bottom: none;
-            padding: 6px 0;
-        }
-
         /* --- FOOTER --- */
         footer {
             background-color: #1E2319;
@@ -599,10 +518,6 @@
             .about-image { width: 150px; height: 150px; margin: 0; }
 
             .service-item { flex-direction: column; align-items: flex-start; padding: 20px 0; }
-
-            .offer { padding: 60px 5%; }
-            .offer h2 { font-size: 2rem; }
-            .offer-price-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
         }
 
         @media (max-width: 480px) {
@@ -629,7 +544,7 @@
             <a href="#solutions">Рішення</a>
             <a href="#services">Послуги</a>
             <a href="#faq">Питання</a>
-            <a href="#offer">Оферта</a>
+            <a href="oferta.html">Оферта</a>
         </nav>
         <div class="header-actions">
             <div class="social-links">
@@ -752,91 +667,6 @@
         </div>
     </section>
 
-    <section id="offer" class="offer">
-        <div class="offer-container">
-            <h2>Договір публічної оферти</h2>
-            <p class="offer-intro">Умови співпраці, правила надання кінологічних послуг та прайс</p>
-            <div class="offer-download">
-                <a href="Public_Offer_Rules.pdf" target="_blank" class="btn">📄 Відкрити PDF-версію</a>
-            </div>
-
-            <div class="offer-block">
-                <h3>1. Згода з правилами (Акцепт)</h3>
-                <p>Цей договір є публічною пропозицією. Запис через анкету, бронювання часу заняття або оплата послуг є вашим автоматичним підтвердженням того, що ви повністю ознайомилися та погоджуєтесь із усіма нижченаведеними умовами співпраці.</p>
-            </div>
-
-            <div class="offer-block">
-                <h3>2. Формати роботи та вартість послуг</h3>
-                <p><strong>Разові консультації</strong></p>
-                <ul class="offer-price-list">
-                    <li><span>Онлайн / невиїзна (на локації спеціаліста)</span><span class="offer-price">1500 грн</span></li>
-                    <li><span>Повторна онлайн / невиїзна</span><span class="offer-price">1300 грн</span></li>
-                    <li><span>Офлайн консультація (виїзна)</span><span class="offer-price">2000 грн</span></li>
-                    <li><span>Повторна офлайн</span><span class="offer-price">1800 грн</span></li>
-                    <li><span>Коротка онлайн-консультація (30 хв)</span><span class="offer-price">700 грн</span></li>
-                </ul>
-                <p style="margin-top: 25px;"><strong>Місячне ведення</strong></p>
-                <ul class="offer-price-list">
-                    <li><span>Ведення онлайн (2 онлайн-консультації/міс, короткі зідзвони, щоденна текстова підтримка (крім неділі), перевірка ДЗ, аналіз відео, корекція плану)</span><span class="offer-price">3500 грн/міс</span></li>
-                    <li><span>Ведення офлайн (2 офлайн-зустрічі/міс, щоденна онлайн-підтримка (крім неділі), перевірка ДЗ, перегляд відео, рекомендації, корекція програми)</span><span class="offer-price">4500 грн/міс</span></li>
-                </ul>
-                <p style="margin-top: 25px;"><strong>Послуги догсіттера</strong></p>
-                <ul class="offer-price-list">
-                    <li><span>Погодинно (включає перебування, вигул, контроль безпеки, базові ігри)</span><span class="offer-price">300 грн/год</span></li>
-                    <li><span>Подобово (умови та деталі догляду уточнюються індивідуально)</span><span class="offer-price">1200 грн/доба</span></li>
-                </ul>
-            </div>
-
-            <div class="offer-block">
-                <h3>3. Обов'язки Клієнта та підготовка до заняття</h3>
-                <ul>
-                    <li><strong>Здоров'я собаки:</strong> Тварина має бути клінічно здоровою, обробленою від паразитів та мати всі актуальні за віком щеплення.</li>
-                    <li><strong>Інформування:</strong> Власник зобов'язаний до початку роботи попередити про агресію, страхи, особливості поведінки, перенесені травми або хвороби.</li>
-                    <li><strong>Амуніція та мотивація:</strong> На заняття потрібно підготувати надійний повідець, шлею або ошийник (за потреби — намордник), а також ласощі чи улюблені іграшки.</li>
-                    <li><strong>Залученість:</strong> План тренувань складається індивідуально і може змінюватися. Результат залежить не лише від занять, а й від виконання домашніх рекомендацій.</li>
-                </ul>
-            </div>
-
-            <div class="offer-block">
-                <h3>4. Спеціальні правила для «Місячного ведення»</h3>
-                <ul class="offer-note">
-                    <li>Оплата за формат місячного ведення здійснюється <strong>наперед</strong>.</li>
-                    <li><strong>Повернення коштів:</strong> Якщо оплата надійшла і місяць співпраці розпочався, кошти не повертаються.</li>
-                    <li><strong>Заморозка:</strong> Передбачена можливість поставити ведення на паузу на термін до <strong>10 днів</strong> (наприклад, у разі відпустки чи хвороби).</li>
-                    <li>Залишаю за собою право відмовити у подальшій співпраці, якщо домашнє завдання не виконується більше <strong>2-х разів підряд</strong>.</li>
-                </ul>
-            </div>
-
-            <div class="offer-block">
-                <h3>5. Оплата, перенесення та скасування</h3>
-                <ul>
-                    <li><strong>Перенесення та скасування:</strong> Про скасування або перенесення заняття необхідно повідомити щонайменше за 12 годин до зустрічі.</li>
-                    <li><strong>Оплата разових консультацій:</strong> Оплата наперед не здійснюється, розрахунок проводиться за фактом надання послуги.</li>
-                </ul>
-            </div>
-
-            <div class="offer-block">
-                <h3>6. Комунікація та надсилання відео</h3>
-                <p>На зв'язку у робочі години: <strong>10:00 – 20:00 (неділя — вихідний)</strong>. Питання між заняттями можливі, відповідаю по мірі можливості (пріоритет у учнів на веденні).</p>
-                <p>Для будь-якого запиту під час ведення або додаткових питань після консультації потрібні відео — це основний інструмент для аналізу поведінки. Правила відео:</p>
-                <ul>
-                    <li><strong>Тривалість:</strong> 1–2 хвилини (якщо вийде трохи довше — це теж нормально).</li>
-                    <li><strong>Що знімати:</strong> Починайте знімати в момент прояву поведінки і ще деякий час після. Або почніть знімати трохи до поведінки, продовжуючи під час і після події.</li>
-                    <li><strong>Природність:</strong> Ваші дії мають бути максимально природними. Не намагайтеся «показати» правильну поведінку або щось приховати.</li>
-                </ul>
-            </div>
-
-            <div class="offer-block">
-                <h3>7. Права Кінолога, безпека та відповідальність сторін</h3>
-                <ul>
-                    <li><strong>Безпека:</strong> Кінолог має право відмовити у занятті, якщо ситуація небезпечна для собаки або людей, клієнт приховує важливу інформацію, перебуває в неадекватному стані або жорстоко поводиться з твариною.</li>
-                    <li><strong>Відповідальність:</strong> Кінолог надає знання та інструменти, але не несе відповідальності за наслідки недотримання рекомендацій. Уся юридична та матеріальна відповідальність за шкоду, яку собака може завдати третім особам або майну, лежить виключно на власнику.</li>
-                    <li><strong>Фото та відео:</strong> Можлива зйомка для аналізу поведінки або створення контенту лише за попередньою згодою власника собаки.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
     <footer id="contacts">
         <h3>Кнопки для запису <span class="animated-arrow">↓</span></h3>
         <div class="footer-socials">
@@ -848,7 +678,7 @@
             </a>
         </div>
         <div class="footer-location">📍 Офлайн у Львові | Онлайн по всьому світу</div>
-        <div class="copyright">&copy; 2026 Canine.Psy. Усі права захищено.<br><a href="Public_Offer_Rules.pdf" target="_blank" style="color: var(--accent-gold);">Публічна оферта (PDF)</a></div>
+        <div class="copyright">&copy; 2026 Canine.Psy. Усі права захищено.<br><a href="oferta.html" style="color: var(--accent-gold);">Публічна оферта</a></div>
     </footer>
 
 </body>
