@@ -69,6 +69,8 @@
 html {
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -84,7 +86,16 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
+}
+
+main,
+.section,
+.hero,
+.site-footer {
+  overflow-x: clip;
 }
 
 img {
@@ -159,15 +170,16 @@ p, blockquote, li {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.9rem 1.65rem;
+  max-width: 100%;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.95rem;
-  line-height: 1.1;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
   border: 1.5px solid transparent;
   cursor: pointer;
-  white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -271,6 +283,7 @@ p, blockquote, li {
   border: 1px solid var(--forest-200);
   padding: 0.42rem 0.9rem;
   border-radius: var(--radius-pill);
+  max-width: 100%;
 }
 
 .eyebrow-dot {
@@ -288,6 +301,9 @@ p, blockquote, li {
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   height: var(--header-height);
   display: flex;
   align-items: center;
@@ -951,6 +967,7 @@ p, blockquote, li {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  max-width: 100%;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
   background-color: var(--bg-sage);
@@ -1022,6 +1039,7 @@ p, blockquote, li {
 .price-badge {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
   font-size: 0.76rem;
@@ -1029,7 +1047,6 @@ p, blockquote, li {
   letter-spacing: 0.03em;
   background-color: var(--bg-oat);
   color: var(--forest-900);
-  white-space: nowrap;
 }
 
 .price-card.featured .price-badge {
@@ -1306,6 +1323,7 @@ p, blockquote, li {
   font-size: 0.96rem;
   line-height: 1.68;
   color: var(--ink-primary);
+  overflow-wrap: break-word;
   margin-bottom: 1.4rem;
 }
 
@@ -1574,6 +1592,7 @@ p, blockquote, li {
   line-height: 1.58;
   color: var(--ink-on-dark);
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .summary-actions {
@@ -2026,8 +2045,13 @@ p, blockquote, li {
     max-width: 340px;
   }
 
+  .hero-photo-stage {
+    padding-right: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
   .hero-backdrop-shape {
-    inset: 0.6rem -0.45rem -0.6rem 0.45rem;
+    inset: 0.5rem 0 0 0.5rem;
   }
 
   .hero-float-card {
@@ -2049,6 +2073,29 @@ p, blockquote, li {
 }
 
 @media (max-width: 480px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    font-size: 1.48rem;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+  }
+
+  .header-actions .btn-sm {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
   .hero-ctas {
     flex-direction: column;
   }
